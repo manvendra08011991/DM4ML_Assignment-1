@@ -1,0 +1,5 @@
+outs:
+- md5: 2370d9d4c9dfdcb8d1b30835d16702f6
+  size: 3377
+  hash: md5
+  path: items.parquet

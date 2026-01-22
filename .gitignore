@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.env/
+.DS_Store
+artifacts/
+__pycache__/
+*.egg-info/
+*/.pytest_cache/
+
+# DVC
+/data/raw/*.parquet
+/data/processed/*.parquet
+/data/features/*.parquet
+!*.dvc
+
+# Generated outputs
+plots/
+output.log
+

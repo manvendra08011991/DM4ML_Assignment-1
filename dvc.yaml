@@ -1,0 +1,44 @@
+stages:
+  ingest:
+    cmd: python -c "from src.data.ingest import ingest_samples; ingest_samples()"
+    deps:
+      - data/sample/users.csv
+      - data/sample/items.csv
+      - data/sample/interactions.csv
+      - src/data/ingest.py
+    outs:
+      - data/raw/users.parquet
+      - data/raw/items.parquet
+      - data/raw/interactions.parquet
+
+  validate:
+    cmd: python -c "from src.data.validate import validate_all; print(validate_all())"
+    deps:
+      - data/raw/users.parquet
+      - data/raw/items.parquet
+      - data/raw/interactions.parquet
+      - src/data/validate.py
+
+  features:
+    cmd: python -c "from src.transform.features import build_basic_features, build_interaction_matrix; build_basic_features(); build_interaction_matrix()"
+    deps:
+      - data/raw/users.parquet
+      - data/raw/items.parquet
+      - data/raw/interactions.parquet
+      - src/transform/features.py
+      - src/config.py
+    outs:
+      - data/features/user_features.parquet
+      - data/features/item_features.parquet
+      - data/processed/interaction_matrix.parquet
+
+  train:
+    cmd: python -c "from src.models.train import train_simple_ranking; print(train_simple_ranking())"
+    deps:
+      - data/features/user_features.parquet
+      - data/features/item_features.parquet
+      - data/processed/interaction_matrix.parquet
+      - src/models/train.py
+      - config/config.yml
+    outs:
+      - artifacts/lgb_model.pkl

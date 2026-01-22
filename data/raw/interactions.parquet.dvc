@@ -1,0 +1,5 @@
+outs:
+- md5: 97e82ef84f7adc444f60796e76e34767
+  size: 4727
+  hash: md5
+  path: interactions.parquet

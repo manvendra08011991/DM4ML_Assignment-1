@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: prefect
+      POSTGRES_PASSWORD: prefect
+      POSTGRES_DB: prefect_server
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  prefect:
+    image: prefecthq/prefect:2.20.25
+    depends_on:
+      - postgres
+    environment:
+      # Point Prefect Orion at the Postgres service
+      PREFECT_ORION_DATABASE_CONNECTION_URL: postgresql+asyncpg://prefect:prefect@postgres:5432/prefect_server
+    command: ["orion", "start", "--no-ui", "--host", "0.0.0.0", "--port", "8282"]
+    ports:
+      - "8282:8282"
+    volumes:
+      - ./:/usr/src/app
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

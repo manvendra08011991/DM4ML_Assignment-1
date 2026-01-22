@@ -1,0 +1,18 @@
+# Pipeline configuration
+paths:
+  raw_data: "data/raw"
+  sample_data: "data/sample"
+  processed_data: "data/processed"
+  features: "data/features"
+  artifacts: "artifacts"
+  runs: "runs"
+ingestion:
+  batch_interval_days: 1
+  retry_attempts: 3
+  retry_delay_seconds: 10
+model:
+  random_seed: 42
+  n_epochs: 10
+  test_size: 0.2
+prefect:
+  schedule: "@daily"
